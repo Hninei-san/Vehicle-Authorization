@@ -1,8 +1,7 @@
 # Direct OpenCV QR Code Baseline
 
 This project establishes a traditional-computer-vision QR baseline using
-`cv2.QRCodeDetector()` only. It accepts one image or MP4-style video and can
-optionally compare preprocessing variants.
+`cv2.QRCodeDetector()` only. 
 
 ## Layout
 
