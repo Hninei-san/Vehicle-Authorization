@@ -43,11 +43,4 @@ python3 -m pip install -r requirements.txt
 - `evaluation.py`: computes and exports ground-truth metrics.
 - `main.py`: exposes the CLI, CSV export, and image display.
 
-The CSV columns are:
 
-`input_name,input_type,frame_number,timestamp,qr_detected,qr_coordinates,decoded_content,decoding_status,preprocessing_method,processing_time_ms`
-
-For video, each sampled frame is saved and an MP4 is created at source FPS.
-Unsampled frames are written as original frames while sampled frames are
-replaced with annotations, preserving source playback duration. With
-`--sample-interval 5`, the 0th, 5th, 10th ... frames are sampled.
