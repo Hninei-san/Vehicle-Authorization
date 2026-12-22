@@ -56,7 +56,7 @@ def process_video(
         )
         timings.append(elapsed_ms)
         title = f"frame={frame.number} t={frame.timestamp:.3f}s method={method}"
-        annotated = annotate_image(frame.image, observations, title)
+        annotated = annotate_image(frame.image, observations, title, elapsed_ms)
         cv2.imwrite(str(annotated_dir / f"frame_{frame.number:08d}.png"), annotated)
         records.append(
             {

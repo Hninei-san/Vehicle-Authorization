@@ -68,6 +68,7 @@ def annotate_image(
     image: np.ndarray,
     observations,
     title: str = "",
+    processing_time_ms: float = None,
 ) -> np.ndarray:
     result = image.copy()
     for item in observations:
@@ -85,4 +86,14 @@ def annotate_image(
         cv2.putText(result, text[:80], origin, cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     if title:
         cv2.putText(result, title, (10, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 0), 2)
+    if processing_time_ms is not None:
+        cv2.putText(
+            result,
+            f"processing time: {processing_time_ms:.1f} ms",
+            (10, 55),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.7,
+            (255, 255, 0),
+            2,
+        )
     return result

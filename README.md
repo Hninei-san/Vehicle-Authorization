@@ -41,6 +41,27 @@ Video:
 python3 src/main.py input/videos/example.mp4 --sample-interval 5
 ```
 
+To process every supported image in `input/images/`:
+
+```bash
+python3 src/batch_process.py
+```
+
+This writes one CSV per image plus `output/results/all_images_results.csv`.
+Use `--input-folder` or `--output` to configure different locations:
+
+```bash
+python3 src/batch_process.py --input-folder /path/to/images --output /path/to/output
+```
+
+To view each processed image and its annotation in Matplotlib:
+
+```bash
+python3 src/batch_process.py --display
+```
+
+Close each Matplotlib window to continue to the next image.
+
 The input type is inferred from the file extension. Results are written under
 `output/results`, annotated images under `output/annotated_images`, and video
 artifacts under `output`.

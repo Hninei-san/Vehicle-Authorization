@@ -93,7 +93,12 @@ def run_image(input_path: str, output_dir: Path, enabled: dict, experimental: bo
         experimental,
         output_dir / "processed_frames" / Path(input_path).stem,
     )
-    annotated = annotate_image(image, observations)
+    annotated = annotate_image(
+        image,
+        observations,
+        title=f"{Path(input_path).name} ({method})",
+        processing_time_ms=elapsed_ms,
+    )
     annotated_dir = output_dir / "annotated_images"
     annotated_dir.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(annotated_dir / f"{Path(input_path).stem}_annotated.png"), annotated)
